@@ -6,7 +6,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	// Set cache headers for all responses
 	// Individual pages can override this with setHeaders
-	// s-maxage is honored by Workers Cache (enabled in wrangler.jsonc), which serves
+	// s-maxage is honored by Workers Cache (enabled in cloudflare.config.ts), which serves
 	// cached responses without invoking the Worker; stale-while-revalidate lets the edge
 	// return a stale response instantly while refreshing it in the background
 	if (!response.headers.has('cache-control')) {

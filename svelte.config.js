@@ -20,10 +20,16 @@ const config = {
 		},
 		typescript: {
 			config(config) {
-				config.include.push(path.join(import.meta.dirname, 'uno.config.ts'));
+				config.include.push(
+					path.join(import.meta.dirname, 'uno.config.ts'),
+					path.join(import.meta.dirname, 'cloudflare.config.ts'),
+					path.join(import.meta.dirname, 'wrangler.config.ts'),
+					path.join(import.meta.dirname, '.cloudflare/types/index.d.ts'),
+				);
 			},
 		},
-		adapter: adapter(),
+		// The SvelteKit adapter still reads a Wrangler config to locate its build output.
+		adapter: adapter({ config: 'sveltekit.worker.jsonc' }),
 	},
 };
 

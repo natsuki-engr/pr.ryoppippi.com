@@ -11,7 +11,6 @@ https://github.com/user-attachments/assets/cea80c3d-ba87-480a-8090-bb611dc2a2db
 
 ## Built with
 
-
 - [Svelte 5](https://svelte.dev/)
 - [SvelteKit](https://kit.svelte.dev/)
 - [GitHub API](https://docs.github.com/en/rest)
@@ -68,7 +67,9 @@ pnpm preview
 
 ## 💻 Deploy
 
-This repository supports deployment to Cloudflare Workers.
+The project uses the Cloudflare CLI (`cf`) and `cloudflare.config.ts` to deploy to Cloudflare Workers.
+
+The SvelteKit adapter and Wrangler build the Worker and serve the local preview. The `cf` CLI uploads the resulting build and generates the Worker types.
 
 ### Cloudflare Workers
 
@@ -79,6 +80,8 @@ Run the following command:
 ```bash
 pnpm run deploy
 ```
+
+To upload a Worker version without promoting it to production, run `pnpm run deploy:non-production`. Use `pnpm cf-types` to regenerate Worker types after changing the Cloudflare configuration.
 
 ## Inspired by
 

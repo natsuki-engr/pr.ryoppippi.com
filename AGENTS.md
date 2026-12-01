@@ -59,8 +59,8 @@ pnpm check   # Validates TypeScript types
 ### Data Flow
 
 1. **Server-side rendering**: GitHub data is fetched on each request in `src/routes/+page.server.ts`
-2. **Cloudflare Workers deployment**: Site is deployed via `@sveltejs/adapter-cloudflare` with wrangler.jsonc config
-3. **HTTP caching**: Workers Cache (enabled via `cache.enabled` in wrangler.jsonc) caches full responses at the edge for 1 hour based on `cache-control` headers set in `src/hooks.server.ts` — cache hits are served without invoking the Worker
+2. **Cloudflare Workers deployment**: Site is deployed via `@sveltejs/adapter-cloudflare` with deployment settings in `cloudflare.config.ts`
+3. **HTTP caching**: Workers Cache (enabled via `cache.enabled` in `cloudflare.config.ts`) caches full responses at the edge for 1 hour based on `cache-control` headers set in `src/hooks.server.ts` — cache hits are served without invoking the Worker
 
 ### Key Components
 
