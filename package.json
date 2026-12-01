@@ -7,18 +7,19 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
-		"preview": "nr build && wrangler dev",
-		"deploy": "nr build && wrangler deploy",
-		"deploy:non-production": "nr build && wrangler versions upload",
+		"build:worker": "nr build && wrangler build --experimental-new-config --experimental-cf-build-output",
+		"preview": "nr build && wrangler dev --experimental-new-config",
+		"deploy": "nr build:worker && cf deploy --prebuilt",
+		"deploy:non-production": "nr build:worker && cf workers versions create --prebuilt",
 		"sync": "nr /^sync:/",
 		"sync:svelte": "svelte-kit sync",
-		"sync:wrangler": "nr cf-types",
+		"sync:cloudflare": "nr cf-types",
 		"check": "nr sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "nr sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "eslint --cache .",
 		"format": "nr lint --fix",
 		"preinstall": "npx only-allow pnpm",
-		"cf-types": "wrangler types ./src/worker-configuration.d.ts",
+		"cf-types": "cf workers types",
 		"prepare": "nr /^prepare:/",
 		"prepare:git": "simple-git-hooks",
 		"prepare:types": "nr cf-types"
@@ -36,6 +37,7 @@
 		"@unocss/extractor-svelte": "^66.12.0",
 		"@unocss/reset": "^66.12.0",
 		"@vueuse/core": "^15.0.0",
+		"cf": "1.0.0-rc.6",
 		"eslint": "^9.39.5",
 		"eslint-plugin-format": "^2.0.1",
 		"eslint-plugin-svelte": "^3.24.0",
@@ -55,7 +57,7 @@
 		"unplugin-icons": "^24.0.0",
 		"vite": "8.3.6",
 		"vite-plugin-kit-routes": "^1.1.2",
-		"wrangler": "^4.158.0"
+		"wrangler": "^4.169.1"
 	},
 	"simple-git-hooks": {
 		"pre-commit": "pnpm lint-staged"
